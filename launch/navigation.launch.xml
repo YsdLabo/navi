@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="use_sim_time" default="false" />
+  <arg name="map_file" default="$(find-pkg-share slam)/maps/my_map.yaml" />
+  <arg name="params_file" default="$(find-pkg-share navi)/param/navi_param.yaml" />
+  <arg name="launch_file" default="$(find-pkg-share nav2_bringup)/launch/bringup_launch.py" />
+  <arg name="rviz_config_file" default="$(find-pkg-share navi)/rviz/navi.rviz" />
+
+  <include file="$(var launch_file)">
+    <arg name="map" value="$(var map_file)" />
+    <arg name="use_sim_time" value="$(var use_sim_time)" />
+    <arg name="params_file" value="$(var params_file)" />
+  </include>
+
+  <node pkg="navi" exec="waypoint_follower_node">
+    <param from="$(find-pkg-share my_robot)/param/waypoints.yaml" />
+  </node>
+  
+  <node pkg="rviz2" exec="rviz2" args="-d $(var rviz_config_file)">
+    <param name="use_sim_time" value="$(var use_sim_time)" />
+  </node>
+
+</launch>
