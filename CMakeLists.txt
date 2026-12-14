@@ -14,9 +14,10 @@ find_package(geometry_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
+find_package(nav2_msgs REQUIRED)
 
 add_executable( waypoint_follower_node src/waypoint_follower.cpp )
-ament_target_dependencies( waypoint_follower_node rclcpp geometry_msgs tf2 tf2_ros tf2_geometry_msgs )
+ament_target_dependencies( waypoint_follower_node rclcpp geometry_msgs nav2_msgs tf2 tf2_ros tf2_geometry_msgs )
 
 install (
   TARGETS waypoint_follower_node
