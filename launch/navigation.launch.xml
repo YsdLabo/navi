@@ -3,10 +3,9 @@
   <arg name="use_sim_time" default="false" />
   <arg name="map_file" default="$(find-pkg-share slam)/maps/my_map.yaml" />
   <arg name="params_file" default="$(find-pkg-share navi)/param/navi_param.yaml" />
-  <arg name="launch_file" default="$(find-pkg-share nav2_bringup)/launch/bringup_launch.py" />
   <arg name="rviz_config_file" default="$(find-pkg-share navi)/rviz/navi.rviz" />
 
-  <include file="$(var launch_file)">
+  <include file="$(find-pkg-share nav2_bringup)/launch/bringup_launch.py">
     <arg name="map" value="$(var map_file)" />
     <arg name="use_sim_time" value="$(var use_sim_time)" />
     <arg name="params_file" value="$(var params_file)" />
